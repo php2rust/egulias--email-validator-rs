@@ -1,0 +1,4 @@
+# Other upstream sources, at a tag or a commit, checked out at
+# upstream/<name> by scripts/fetch-upstream.sh.
+# name	repository	tag or commit
+doctrine/lexer	https://github.com/doctrine/lexer.git	71d305eaa6480d3d3460c7d053d1da7749fa9cca
