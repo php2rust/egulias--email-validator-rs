@@ -15,7 +15,17 @@ name = "email_validator"
 name = "integration"
 path = "tests/main.rs"
 
+[features]
+# DNSGetRecordWrapper: DNSCheckValidation asks the system's DNS servers
+# (dns_get_record()), with hickory-resolver on a Tokio runtime of its own.
+dns = ["dep:critical-section", "dep:hickory-resolver", "dep:tokio"]
+
 [dependencies]
+# hickory-proto turns on once_cell's critical-section feature; the std
+# implementation supplies the lock it needs on a hosted target.
+critical-section = { version = "1.2", optional = true, features = ["std"] }
+hickory-resolver = { version = "0.26.4", optional = true }
+tokio = { version = "1.48", optional = true, default-features = false, features = ["rt"] }
 doctrine-lexer = { workspace = true }
 # mb_convert_encoding($value, 'UTF-8', 'Windows-1252') in EmailLexer::getType()
 encoding_rs = "0.8.44"

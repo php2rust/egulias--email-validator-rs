@@ -23,13 +23,13 @@ tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRetri
 tests/EmailValidator/Result/ResultTest.php	ResultTest::testResultIsInvalidEmail	ported	crates/email-validator/tests/result/result_test.rs::testResultIsInvalidEmail
 tests/EmailValidator/Result/ResultTest.php	ResultTest::testResultIsValidEmail	ported	crates/email-validator/tests/result/result_test.rs::testResultIsValidEmail
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testDNSWarnings	n/a: upstream skips it (markTestSkipped)	
-tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testDomainAcceptsNoMailError	pending	
-tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testInvalidDNS	pending	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testDomainAcceptsNoMailError	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testDomainAcceptsNoMailError
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testInvalidDNS	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testInvalidDNS
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testLocalOrReservedDomainError	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testLocalOrReservedDomainError
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testMissingTypeKey	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testMissingTypeKey
-tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testNoDNSError	pending	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testNoDNSError	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testNoDNSError
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testUnableToGetDNSRecord	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testUnableToGetDNSRecord
-tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testValidDNS	pending	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testValidDNS	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testValidDNS
 tests/EmailValidator/Validation/Extra/SpoofCheckValidationTest.php	SpoofCheckValidationTest::testEmailWithSpoofsIsInvalid	ported	crates/email-validator/tests/validation/extra/spoof_check_validation_test.rs::testEmailWithSpoofsIsInvalid
 tests/EmailValidator/Validation/Extra/SpoofCheckValidationTest.php	SpoofCheckValidationTest::testUTF8EmailAreValid	ported	crates/email-validator/tests/validation/extra/spoof_check_validation_test.rs::testUTF8EmailAreValid
 tests/EmailValidator/Validation/IsEmailFunctionTests.php	IsEmailFunctionTests::testAgainstIsEmailTestSuite	n/a: PHPUnit does not collect *Tests.php, and its data file tests/resources/is_email_tests.xml is not in the package	
