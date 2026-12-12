@@ -19,7 +19,7 @@ the parser's parts and warnings, and the answer of each validation):
 | `EmailValidator` | `EmailValidator` | |
 | `Validation\RFCValidation`, `NoRFCWarningsValidation`, `MessageIDValidation`, `MultipleValidationWithAnd` | `validation::*` | `EmailValidation` is a trait. `MultipleValidationWithAnd::new()` returns `Err(EmptyValidationList)` where PHP throws. |
 | `Validation\Extra\SpoofCheckValidation` | `validation::SpoofCheckValidation` | `Spoofchecker::SINGLE_SCRIPT` from UTS #39 on `icu_properties` (`spoof` module). |
-| `Validation\DNSCheckValidation`, `DNSRecords`, `DNSGetRecordWrapper` | `validation::{DnsCheckValidation, DnsRecords, DnsGetRecord}` | The records come from a `DnsGetRecord` the caller gives: the port has no DNS resolver of its own. |
+| `Validation\DNSCheckValidation`, `DNSRecords`, `DNSGetRecordWrapper` | `validation::{DnsCheckValidation, DnsRecords, DnsGetRecord, DnsGetRecordWrapper}` | `DnsCheckValidation::new()` takes the `DnsGetRecord` to ask. With the `dns` feature, `DnsGetRecordWrapper` asks the system's DNS servers (hickory-resolver) like `dns_get_record()`, and `DnsCheckValidation::default()` uses it. |
 | `Result\*`, `Result\Reason\*` | `result::{EmailResult, InvalidEmail, MultipleErrors, Reason}` | One enum variant per class; `Reason::Custom` for an application's own reason. |
 | `Warning\*` | `warning::Warning`, `php::Warnings` | One variant per class; `Warnings` keeps PHP's integer keys (`$w[CODE] = ...`, `[...$a, ...$b]`). |
 
@@ -29,9 +29,11 @@ Windows-1252 (`encoding_rs`) and `idn_to_ascii()` (`idna`: UTS #46
 nontransitional, with the Bidi and `ContextJ` checks ICU's `IDNA_DEFAULT`
 leaves out).
 
-Pending: the `DNSCheckValidationTest` tests that resolve real domains
+The `DNSCheckValidationTest` tests that resolve real domains
 (`testValidDNS`, `testInvalidDNS`, `testNoDNSError`,
-`testDomainAcceptsNoMailError`), until the port has a resolver.
+`testDomainAcceptsNoMailError`) need the `dns` feature and a network, so
+they are `#[ignore]`d: run them with
+`cargo test --features dns -- --ignored`.
 
 Not applicable: the tests upstream marks skipped or incomplete, and
 `IsEmailFunctionTests` (PHPUnit does not collect it, and its data file is

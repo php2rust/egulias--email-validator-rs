@@ -10,6 +10,10 @@
 //!
 //! Upstream: none
 
+// Links the std lock that once_cell (through hickory-proto) asks for.
+#[cfg(feature = "dns")]
+use critical_section as _;
+
 pub mod email_lexer;
 pub mod email_parser;
 pub mod email_validator;

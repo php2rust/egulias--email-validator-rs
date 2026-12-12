@@ -57,8 +57,8 @@ crates/email-validator/src/result/reason.rs	egulias/email-validator	src/Result/R
 crates/email-validator/src/result/reason.rs	egulias/email-validator	src/Result/Reason/UnusualElements.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation.rs	egulias/email-validator	src/Validation/EmailValidation.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation/dns_check_validation.rs	egulias/email-validator	src/Validation/DNSCheckValidation.php	9bef884e12278a7b89b64adbfb9379c021d3c102
-crates/email-validator/src/validation/dns_check_validation.rs	egulias/email-validator	src/Validation/DNSGetRecordWrapper.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation/dns_check_validation.rs	egulias/email-validator	src/Validation/DNSRecords.php	9bef884e12278a7b89b64adbfb9379c021d3c102
+crates/email-validator/src/validation/dns_get_record_wrapper.rs	egulias/email-validator	src/Validation/DNSGetRecordWrapper.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation/message_id_validation.rs	egulias/email-validator	src/Validation/MessageIDValidation.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation/multiple_validation_with_and.rs	egulias/email-validator	src/Validation/MultipleValidationWithAnd.php	9bef884e12278a7b89b64adbfb9379c021d3c102
 crates/email-validator/src/validation/multiple_validation_with_and.rs	egulias/email-validator	src/Validation/Exception/EmptyValidationList.php	9bef884e12278a7b89b64adbfb9379c021d3c102

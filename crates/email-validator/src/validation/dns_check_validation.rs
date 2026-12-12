@@ -1,11 +1,11 @@
 //! Validation that the domain has DNS records that take mail.
 //!
-//! PHP asks the system resolver (`dns_get_record()`); the port takes the
-//! records from a [`DnsGetRecord`] the caller gives, as upstream's tests
-//! do with their own `DNSGetRecordWrapper`. The port has no resolver of
-//! its own.
+//! The records come from a [`DnsGetRecord`]: with feature `dns`,
+//! `DnsGetRecordWrapper` asks the system's DNS servers as PHP's
+//! `dns_get_record()` does (`DnsCheckValidation::default()`); upstream's
+//! tests give their own.
 //!
-//! Upstream: egulias/email-validator src/Validation/DNSCheckValidation.php src/Validation/DNSGetRecordWrapper.php src/Validation/DNSRecords.php
+//! Upstream: egulias/email-validator src/Validation/DNSCheckValidation.php src/Validation/DNSRecords.php
 
 use std::fmt;
 
@@ -13,6 +13,8 @@ use crate::email_lexer::EmailLexer;
 use crate::php::{self, Warnings};
 use crate::result::{InvalidEmail, Reason};
 use crate::validation::EmailValidation;
+#[cfg(feature = "dns")]
+use crate::validation::dns_get_record_wrapper::DnsGetRecordWrapper;
 use crate::warning::Warning;
 
 /// PHP's `DNS_A`.
@@ -203,6 +205,14 @@ impl DnsCheckValidation {
         self.mx_records.push(dns_record);
 
         true
+    }
+}
+
+#[cfg(feature = "dns")]
+impl Default for DnsCheckValidation {
+    /// `new DNSCheckValidation()`: the system's DNS servers.
+    fn default() -> Self {
+        Self::new(Box::new(DnsGetRecordWrapper::new()))
     }
 }
 

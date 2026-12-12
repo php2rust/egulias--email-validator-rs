@@ -1,6 +1,7 @@
-//! Port of `DNSCheckValidationTest`: the tests that do not ask a real DNS
-//! server. Upstream's other tests resolve real domains (`ietf.org`,
-//! `example.com`); the port has no resolver of its own.
+//! Port of `DNSCheckValidationTest`. The tests that resolve real domains
+//! (`ietf.org`, `example.com`) need feature `dns` and a network with DNS:
+//! they are `#[ignore]`d, run them with `cargo test --features dns --
+//! --ignored`.
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/DNSCheckValidationTest.php
 
@@ -67,6 +68,51 @@ fn testMissingTypeKey() {
     let wrapper = Wrapper(DnsRecords::new(vec![record], false));
 
     let mut validation = DnsCheckValidation::new(Box::new(wrapper));
+    let expected_error = InvalidEmail::new(Reason::NoDnsRecord, "");
+    validation.is_valid(b"example@invalid.example.com", &mut EmailLexer::new());
+    assert_eq!(Some(expected_error), validation.get_error());
+}
+
+#[cfg(feature = "dns")]
+#[test]
+#[ignore = "asks the system's DNS servers"]
+fn testValidDNS() {
+    for row in provider("Validation/DNSCheckValidationTest::validEmailsProvider") {
+        let valid_email = bytes(&row[0]);
+        let mut validation = DnsCheckValidation::default();
+        assert!(
+            validation.is_valid(&valid_email, &mut EmailLexer::new()),
+            "{:?}: {:?}",
+            String::from_utf8_lossy(&valid_email),
+            validation.get_error()
+        );
+    }
+}
+
+#[cfg(feature = "dns")]
+#[test]
+#[ignore = "asks the system's DNS servers"]
+fn testInvalidDNS() {
+    let mut validation = DnsCheckValidation::default();
+    assert!(!validation.is_valid(b"example@invalid.example.com", &mut EmailLexer::new()));
+}
+
+#[cfg(feature = "dns")]
+#[test]
+#[ignore = "asks the system's DNS servers"]
+fn testDomainAcceptsNoMailError() {
+    let mut validation = DnsCheckValidation::default();
+    let expected_error = InvalidEmail::new(Reason::DomainAcceptsNoMail, "");
+    let is_valid_result = validation.is_valid(b"nullmx@example.com", &mut EmailLexer::new());
+    assert_eq!(Some(expected_error), validation.get_error());
+    assert!(!is_valid_result);
+}
+
+#[cfg(feature = "dns")]
+#[test]
+#[ignore = "asks the system's DNS servers"]
+fn testNoDNSError() {
+    let mut validation = DnsCheckValidation::default();
     let expected_error = InvalidEmail::new(Reason::NoDnsRecord, "");
     validation.is_valid(b"example@invalid.example.com", &mut EmailLexer::new());
     assert_eq!(Some(expected_error), validation.get_error());

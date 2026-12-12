@@ -56,7 +56,7 @@ src/Result/Result.php	Result	8	ported	crates/email-validator/src/result.rs
 src/Result/SpoofEmail.php	SpoofEmail	10	ported	crates/email-validator/src/result.rs
 src/Result/ValidEmail.php	ValidEmail	20	ported	crates/email-validator/src/result.rs
 src/Validation/DNSCheckValidation.php	DNSCheckValidation	118	ported	crates/email-validator/src/validation/dns_check_validation.rs
-src/Validation/DNSGetRecordWrapper.php	DNSGetRecordWrapper	19	ported	crates/email-validator/src/validation/dns_check_validation.rs
+src/Validation/DNSGetRecordWrapper.php	DNSGetRecordWrapper	19	ported	crates/email-validator/src/validation/dns_get_record_wrapper.rs
 src/Validation/DNSRecords.php	DNSRecords	15	ported	crates/email-validator/src/validation/dns_check_validation.rs
 src/Validation/EmailValidation.php	EmailValidation	10	ported	crates/email-validator/src/validation.rs
 src/Validation/Exception/EmptyValidationList.php	EmptyValidationList	9	ported	crates/email-validator/src/validation/multiple_validation_with_and.rs
