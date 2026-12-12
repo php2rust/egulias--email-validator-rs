@@ -1,0 +1,34 @@
+[package]
+name = "egulias-email-validator"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of egulias/email-validator"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[lib]
+name = "email_validator"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+doctrine-lexer = { workspace = true }
+# mb_convert_encoding($value, 'UTF-8', 'Windows-1252') in EmailLexer::getType()
+encoding_rs = "0.8.44"
+# idn_to_ascii() (UTS #46), as symfony/polyfill-intl-idn and ext/intl give it
+idna = "1.1.0"
+# Spoofchecker::SINGLE_SCRIPT (Script_Extensions) in SpoofCheckValidation
+icu_properties = "~2.3"
+php-pcre = { workspace = true }
+php-value = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

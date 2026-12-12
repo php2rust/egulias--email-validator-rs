@@ -1,0 +1,8 @@
+# Upstream packages, checked out at upstream/<package> by
+# scripts/fetch-upstream.sh. symfony/demo f42980c does not install
+# egulias/email-validator (symfony/validator only suggests it for the
+# Email constraint's strict mode), so the pin is the latest release when the
+# port started (December 12, 2026); symfony/validator 8.1 accepts
+# ^2.1.10|^3|^4.
+# package	version	reference	repository
+egulias/email-validator	4.0.5	9bef884e12278a7b89b64adbfb9379c021d3c102	https://github.com/egulias/EmailValidator.git
