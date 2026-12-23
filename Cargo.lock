@@ -759,7 +759,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 [[package]]
 name = "php2rust-doctrine-lexer"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--lexer-rs?rev=da127be701f24b33c018fd4b1f97d99d1038dcdc#da127be701f24b33c018fd4b1f97d99d1038dcdc"
+source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#b21ea32ac1d0ca5d921f53b8fd38a0596f4af1de"
 dependencies = [
  "php2rust-regex",
  "php2rust-value",
@@ -768,7 +768,7 @@ dependencies = [
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools-rs?rev=27d81b4e2438468ce0ca6c771d3206905faf4bab#27d81b4e2438468ce0ca6c771d3206905faf4bab"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
 dependencies = [
  "fancy-regex",
 ]
@@ -776,8 +776,9 @@ dependencies = [
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools-rs?rev=27d81b4e2438468ce0ca6c771d3206905faf4bab#27d81b4e2438468ce0ca6c771d3206905faf4bab"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
 dependencies = [
+ "getrandom 0.4.4",
  "jiff",
 ]
 
