@@ -4,29 +4,19 @@ members = [
 ]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, at the commit
-# symfony--symfony-rs uses (its validator's Email strict mode depends on this
-# crate). The aliases keep `php_value::` and `php_pcre::` in code. To work
-# on several repositories, override a git source with a local path in an
-# uncommitted .cargo/config.toml.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The aliases keep
+# `php_value::` and `php_pcre::` in code. To work on several repositories,
+# override a git source with a local path in an uncommitted
+# .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # doctrine/lexer, egulias/email-validator's lexer base class (its own port).
-doctrine-lexer = { package = "php2rust-doctrine-lexer", git = "https://github.com/php2rust/doctrine--lexer-rs", rev = "da127be701f24b33c018fd4b1f97d99d1038dcdc" }
+doctrine-lexer = { package = "php2rust-doctrine-lexer", git = "https://github.com/php2rust/doctrine--lexer-rs", branch = "main" }
 rstest = { version = "0.28.0", default-features = false }
 serde_json = "1.0.154"
-
-# One compatibility-tools rev for the whole build: doctrine--lexer-rs pins
-# an older rev; this patch replaces those crates with the rev above, so
-# Cargo builds one copy of php2rust-value. Move this rev together with the
-# [workspace.dependencies] rev. Cargo refuses a patch to the same URL, so
-# the patch uses the old repository name compatibility-tools-rs, which
-# GitHub redirects (301) to php2rust/compatibility-tools: it is the same
-# repository, not a copy.
-[patch."https://github.com/php2rust/compatibility-tools"]
-php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "27d81b4e2438468ce0ca6c771d3206905faf4bab" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
