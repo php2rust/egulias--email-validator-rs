@@ -2,7 +2,7 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Result/ResultTest.php
 
-use email_validator::{EmailResult, Reason};
+use php2rs_egulias_email_validator::{EmailResult, Reason};
 
 #[test]
 fn testResultIsValidEmail() {

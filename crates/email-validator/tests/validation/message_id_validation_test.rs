@@ -2,8 +2,8 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/MessageIDValidationTest.php
 
-use email_validator::EmailLexer;
-use email_validator::validation::{EmailValidation, MessageIdValidation};
+use php2rs_egulias_email_validator::EmailLexer;
+use php2rs_egulias_email_validator::validation::{EmailValidation, MessageIdValidation};
 
 use crate::common::{bytes, provider};
 

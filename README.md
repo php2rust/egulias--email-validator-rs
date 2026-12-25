@@ -21,7 +21,10 @@ documented scope.
 
 An unofficial Rust port of [egulias/email-validator](https://github.com/egulias/EmailValidator).
 The upstream revision is recorded in `parity/packages.tsv`; the current scope
-is in the [crate README](crates/email-validator/README.md). symfony/validator's
+is in the [crate README](crates/email-validator/README.md), and the known
+differences from PHP are in [docs/differences.md](docs/differences.md). The crate is
+`php2rs-egulias-email-validator`; the old name `egulias-email-validator` forwards to it
+(`old-name/`). symfony/validator's
 `Email` constraint in strict mode (in symfony--symfony-rs) uses it.
 
 ## Checks
@@ -33,7 +36,7 @@ python scripts/port_check.py
 ```
 
 It runs `cargo +nightly fmt --check` (rustfmt.toml has nightly-only options),
-clippy with `-D warnings`, `cargo test --workspace --all-features`,
+clippy with `-D warnings` (without and with `--all-features`), `cargo test --workspace --all-features`,
 the script tests and the sources, parity and classes checks.
 Every check runs even after a failure; the failures are listed at the end.
 

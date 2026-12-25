@@ -4,10 +4,10 @@
 
 use std::iter;
 
-use email_validator::validation::{
+use php2rs_egulias_email_validator::validation::{
     EmailValidation, EmptyValidationList, Mode, MultipleValidationWithAnd, RfcValidation,
 };
-use email_validator::{EmailLexer, InvalidEmail, MultipleErrors, Warning, Warnings};
+use php2rs_egulias_email_validator::{EmailLexer, InvalidEmail, MultipleErrors, Warning, Warnings};
 
 use crate::validation::mock::{Calls, MockValidation, another_dummy_reason, dummy_reason};
 

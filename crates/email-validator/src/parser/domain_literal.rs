@@ -4,7 +4,7 @@
 
 use std::sync::OnceLock;
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 use crate::email_lexer::{EmailLexer, types};
 use crate::parser::{current_type_in, parse_fws};

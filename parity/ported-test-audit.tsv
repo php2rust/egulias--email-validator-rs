@@ -1,0 +1,59 @@
+upstream file	upstream test	rust test	audit status	notes
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerExtendsLib	crates/email-validator/tests/email_lexer_test.rs::testLexerExtendsLib	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerForTab	crates/email-validator/tests/email_lexer_test.rs::testLexerForTab	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerForUTF8	crates/email-validator/tests/email_lexer_test.rs::testLexerForUTF8	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerParsesInvalidUTF8	crates/email-validator/tests/email_lexer_test.rs::testLexerParsesInvalidUTF8	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerParsesMultipleSpaces	crates/email-validator/tests/email_lexer_test.rs::testLexerParsesMultipleSpaces	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerSearchToken	crates/email-validator/tests/email_lexer_test.rs::testLexerSearchToken	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerTokens	crates/email-validator/tests/email_lexer_test.rs::testLexerTokens	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testRecord	crates/email-validator/tests/email_lexer_test.rs::testRecord	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testRecordAndClear	crates/email-validator/tests/email_lexer_test.rs::testRecordAndClear	reviewed	
+tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testRecordIsOffAtStart	crates/email-validator/tests/email_lexer_test.rs::testRecordIsOffAtStart	reviewed	
+tests/EmailValidator/EmailParserTest.php	EmailParserTest::testGetParts	crates/email-validator/tests/email_parser_test.rs::testGetParts	reviewed	
+tests/EmailValidator/EmailParserTest.php	EmailParserTest::testMultipleEmailAddresses	crates/email-validator/tests/email_parser_test.rs::testMultipleEmailAddresses	reviewed	
+tests/EmailValidator/EmailValidatorTest.php	EmailValidatorTest::testMultipleValidation	crates/email-validator/tests/email_validator_test.rs::testMultipleValidation	reviewed	
+tests/EmailValidator/EmailValidatorTest.php	EmailValidatorTest::testValidationIsFalse	crates/email-validator/tests/email_validator_test.rs::testValidationIsFalse	reviewed	
+tests/EmailValidator/EmailValidatorTest.php	EmailValidatorTest::testValidationIsUsed	crates/email-validator/tests/email_validator_test.rs::testValidationIsUsed	reviewed	
+tests/EmailValidator/LexerTokensTest.php	LexerTokensTest::testToken		reviewed	n/a: upstream marks it incomplete (markTestIncomplete)
+tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRegisterDifferentReasons	crates/email-validator/tests/reason/multiple_errors_test.rs::testRegisterDifferentReasons	reviewed	
+tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRegisterSameReason	crates/email-validator/tests/reason/multiple_errors_test.rs::testRegisterSameReason	reviewed	
+tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRetrieveFirstReasonWithNoReasonAdded	crates/email-validator/tests/reason/multiple_errors_test.rs::testRetrieveFirstReasonWithNoReasonAdded	reviewed	
+tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRetrieveFirstReasonWithReasonCodeDistinctToZero	crates/email-validator/tests/reason/multiple_errors_test.rs::testRetrieveFirstReasonWithReasonCodeDistinctToZero	reviewed	
+tests/EmailValidator/Reason/MultipleErrorsTest.php	MultipleErrorsTest::testRetrieveFirstReasonWithReasonCodeEqualsZero	crates/email-validator/tests/reason/multiple_errors_test.rs::testRetrieveFirstReasonWithReasonCodeEqualsZero	reviewed	
+tests/EmailValidator/Result/ResultTest.php	ResultTest::testResultIsInvalidEmail	crates/email-validator/tests/result/result_test.rs::testResultIsInvalidEmail	reviewed	
+tests/EmailValidator/Result/ResultTest.php	ResultTest::testResultIsValidEmail	crates/email-validator/tests/result/result_test.rs::testResultIsValidEmail	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testDNSWarnings		reviewed	n/a: upstream skips it (markTestSkipped)
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testDomainAcceptsNoMailError	crates/email-validator/tests/validation/dns_check_validation_test.rs::testDomainAcceptsNoMailError	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testInvalidDNS	crates/email-validator/tests/validation/dns_check_validation_test.rs::testInvalidDNS	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testLocalOrReservedDomainError	crates/email-validator/tests/validation/dns_check_validation_test.rs::testLocalOrReservedDomainError	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testMissingTypeKey	crates/email-validator/tests/validation/dns_check_validation_test.rs::testMissingTypeKey	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testNoDNSError	crates/email-validator/tests/validation/dns_check_validation_test.rs::testNoDNSError	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testUnableToGetDNSRecord	crates/email-validator/tests/validation/dns_check_validation_test.rs::testUnableToGetDNSRecord	reviewed	
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testValidDNS	crates/email-validator/tests/validation/dns_check_validation_test.rs::testValidDNS	reviewed	
+tests/EmailValidator/Validation/Extra/SpoofCheckValidationTest.php	SpoofCheckValidationTest::testEmailWithSpoofsIsInvalid	crates/email-validator/tests/validation/extra/spoof_check_validation_test.rs::testEmailWithSpoofsIsInvalid	reviewed	
+tests/EmailValidator/Validation/Extra/SpoofCheckValidationTest.php	SpoofCheckValidationTest::testUTF8EmailAreValid	crates/email-validator/tests/validation/extra/spoof_check_validation_test.rs::testUTF8EmailAreValid	reviewed	
+tests/EmailValidator/Validation/IsEmailFunctionTests.php	IsEmailFunctionTests::testAgainstIsEmailTestSuite		reviewed	n/a: PHPUnit does not collect *Tests.php, and its data file tests/resources/is_email_tests.xml is not in the package
+tests/EmailValidator/Validation/MessageIDValidationTest.php	MessageIDValidationTest::testInvalidMessageIDs	crates/email-validator/tests/validation/message_id_validation_test.rs::testInvalidMessageIDs	reviewed	
+tests/EmailValidator/Validation/MessageIDValidationTest.php	MessageIDValidationTest::testInvalidMessageIDsWithError		reviewed	n/a: upstream marks it incomplete (markTestIncomplete)
+tests/EmailValidator/Validation/MessageIDValidationTest.php	MessageIDValidationTest::testValidMessageIDs	crates/email-validator/tests/validation/message_id_validation_test.rs::testValidMessageIDs	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testAccumulatesWarnings	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testAccumulatesWarnings	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testBreakOutOfLoopWhenError	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testBreakOutOfLoopWhenError	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testBreakoutOnInvalidEmail	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testBreakoutOnInvalidEmail	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testEmptyListIsNotAllowed	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testEmptyListIsNotAllowed	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testGathersAllTheErrors	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testGathersAllTheErrors	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testStopsAfterFirstError	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testStopsAfterFirstError	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testUsesAndLogicalOperation	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testUsesAndLogicalOperation	reviewed	
+tests/EmailValidator/Validation/MultipleValidationWithAndTest.php	MultipleValidationWithAndTest::testValidationIsValid	crates/email-validator/tests/validation/multiple_validation_with_and_test.rs::testValidationIsValid	reviewed	
+tests/EmailValidator/Validation/NoRFCWarningsValidationTest.php	NoRFCWarningsValidationTest::testEmailWithWarningsIsInvalid	crates/email-validator/tests/validation/no_rfc_warnings_validation_test.rs::testEmailWithWarningsIsInvalid	reviewed	
+tests/EmailValidator/Validation/NoRFCWarningsValidationTest.php	NoRFCWarningsValidationTest::testEmailWithoutWarningsIsValid	crates/email-validator/tests/validation/no_rfc_warnings_validation_test.rs::testEmailWithoutWarningsIsValid	reviewed	
+tests/EmailValidator/Validation/NoRFCWarningsValidationTest.php	NoRFCWarningsValidationTest::testInvalidEmailIsInvalid	crates/email-validator/tests/validation/no_rfc_warnings_validation_test.rs::testInvalidEmailIsInvalid	reviewed	
+tests/EmailValidator/Validation/RFCValidationDomainPartTest.php	RFCValidationDomainPartTest::testInvalidEmails	crates/email-validator/tests/validation/rfc_validation_domain_part_test.rs::testInvalidEmails	reviewed	
+tests/EmailValidator/Validation/RFCValidationDomainPartTest.php	RFCValidationDomainPartTest::testInvalidEmailsWithErrorsCheck	crates/email-validator/tests/validation/rfc_validation_domain_part_test.rs::testInvalidEmailsWithErrorsCheck	reviewed	
+tests/EmailValidator/Validation/RFCValidationDomainPartTest.php	RFCValidationDomainPartTest::testInvalidUTF16		reviewed	n/a: upstream skips it (markTestSkipped) and its provider is empty
+tests/EmailValidator/Validation/RFCValidationDomainPartTest.php	RFCValidationDomainPartTest::testValidEmails	crates/email-validator/tests/validation/rfc_validation_domain_part_test.rs::testValidEmails	reviewed	
+tests/EmailValidator/Validation/RFCValidationDomainPartTest.php	RFCValidationDomainPartTest::testValidEmailsWithWarningsCheck	crates/email-validator/tests/validation/rfc_validation_domain_part_test.rs::testValidEmailsWithWarningsCheck	reviewed	
+tests/EmailValidator/Validation/RFCValidationTest.php	RFCValidationTest::testInvalidDEmailsWithErrorsCheck	crates/email-validator/tests/validation/rfc_validation_test.rs::testInvalidDEmailsWithErrorsCheck	reviewed	
+tests/EmailValidator/Validation/RFCValidationTest.php	RFCValidationTest::testInvalidEmails	crates/email-validator/tests/validation/rfc_validation_test.rs::testInvalidEmails	reviewed	
+tests/EmailValidator/Validation/RFCValidationTest.php	RFCValidationTest::testInvalidUTF8Email	crates/email-validator/tests/validation/rfc_validation_test.rs::testInvalidUTF8Email	reviewed	
+tests/EmailValidator/Validation/RFCValidationTest.php	RFCValidationTest::testValidEmails	crates/email-validator/tests/validation/rfc_validation_test.rs::testValidEmails	reviewed	
+tests/EmailValidator/Validation/RFCValidationTest.php	RFCValidationTest::testValidEmailsWithWarningsCheck	crates/email-validator/tests/validation/rfc_validation_test.rs::testValidEmailsWithWarningsCheck	reviewed	

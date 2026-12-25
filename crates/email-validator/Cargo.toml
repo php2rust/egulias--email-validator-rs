@@ -1,15 +1,19 @@
 [package]
-name = "egulias-email-validator"
-version = "0.1.0"
+name = "php2rs-egulias-email-validator"
+# This crate's own version, then the version of egulias/email-validator it ports.
+version = "0.1.0+4.0.5"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of egulias/email-validator"
+description = "Port of egulias/email-validator to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/egulias--email-validator-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "email", "validator"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
-
-[lib]
-name = "email_validator"
 
 [[test]]
 name = "integration"
@@ -21,20 +25,21 @@ path = "tests/main.rs"
 dns = ["dep:critical-section", "dep:hickory-resolver", "dep:tokio"]
 
 [dependencies]
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
 # hickory-proto turns on once_cell's critical-section feature; the std
 # implementation supplies the lock it needs on a hosted target.
 critical-section = { version = "1.2", optional = true, features = ["std"] }
 hickory-resolver = { version = "0.26.4", optional = true }
 tokio = { version = "1.48", optional = true, default-features = false, features = ["rt"] }
-doctrine-lexer = { workspace = true }
+php2rs-doctrine-lexer = { workspace = true }
 # mb_convert_encoding($value, 'UTF-8', 'Windows-1252') in EmailLexer::getType()
 encoding_rs = "0.8.44"
 # idn_to_ascii() (UTS #46), as symfony/polyfill-intl-idn and ext/intl give it
 idna = "1.1.0"
+# The UTS #46 mapping alone, for the length of a label with errors
+icu_normalizer = "~2.3"
 # Spoofchecker::SINGLE_SCRIPT (Script_Extensions) in SpoofCheckValidation
 icu_properties = "~2.3"
-php-pcre = { workspace = true }
-php-value = { workspace = true }
 
 [dev-dependencies]
 rstest = { workspace = true }

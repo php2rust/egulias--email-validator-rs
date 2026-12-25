@@ -2,7 +2,7 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Reason/MultipleErrorsTest.php
 
-use email_validator::{MultipleErrors, Reason};
+use php2rs_egulias_email_validator::{MultipleErrors, Reason};
 
 use crate::validation::mock::{another_dummy_reason, dummy_reason};
 

@@ -10,8 +10,8 @@ use std::fmt::Write;
 use std::sync::OnceLock;
 use std::{fs, str};
 
-use email_validator::validation::EmailValidation;
-use email_validator::{EmailLexer, InvalidEmail, Reason, Warning, Warnings};
+use php2rs_egulias_email_validator::validation::EmailValidation;
+use php2rs_egulias_email_validator::{EmailLexer, InvalidEmail, Reason, Warning, Warnings};
 use serde_json::{Map, Value, json};
 
 /// The recording.

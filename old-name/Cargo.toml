@@ -1,0 +1,19 @@
+[package]
+name = "egulias-email-validator"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-egulias-email-validator; use that crate instead"
+
+[lib]
+name = "email_validator"
+
+[features]
+dns = ["php2rs-egulias-email-validator/dns"]
+
+[dependencies]
+php2rs-egulias-email-validator = { path = "../crates/email-validator", default-features = false }
+
+[lints]
+workspace = true

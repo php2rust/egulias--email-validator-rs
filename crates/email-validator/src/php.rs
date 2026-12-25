@@ -10,9 +10,12 @@ use std::borrow::Cow;
 use std::str;
 use std::sync::OnceLock;
 
+use icu_normalizer::uts46::Uts46MapperBorrowed;
+use icu_properties::CodePointMapData;
+use icu_properties::props::{GeneralCategory, GeneralCategoryGroup};
 use idna::punycode;
 use idna::uts46::{AsciiDenyList, DnsLength, Hyphens, Uts46};
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 use crate::warning::Warning;
 
@@ -170,13 +173,36 @@ pub fn idn_label_too_long(name: &[u8]) -> bool {
         return ascii.split('.').any(|label| label.len() > 63);
     }
     // ICU still measures the labels of a name with other errors: each
-    // non-ASCII label as its Punycode form
-    String::from_utf8_lossy(name).split('.').any(|label| {
-        let length = if label.is_ascii() {
-            label.len()
-        } else {
-            punycode::encode_str(label).map_or(0, |encoded| encoded.len() + 4)
+    // non-ASCII label of the mapped and normalized name as its Punycode form
+    let name = String::from_utf8_lossy(name);
+    let mapped: String = Uts46MapperBorrowed::new()
+        .map_normalize(name.chars())
+        .collect();
+    mapped.split('.').any(label_too_long)
+}
+
+/// Whether a mapped label is longer than 63 bytes in its ASCII form. ICU
+/// does not measure a label that starts with a combining mark, has a
+/// disallowed character (here U+FFFD), or is `xn--` with Punycode that is
+/// not valid or gives a text that the mapping would change.
+fn label_too_long(label: &str) -> bool {
+    let starts_with_mark = label.chars().next().is_some_and(|first| {
+        GeneralCategoryGroup::Mark.contains(CodePointMapData::<GeneralCategory>::new().get(first))
+    });
+    if starts_with_mark || label.contains(char::REPLACEMENT_CHARACTER) {
+        return false;
+    }
+    if let Some(encoded) = label.strip_prefix("xn--") {
+        let Some(decoded) = punycode::decode_to_string(encoded) else {
+            return false;
         };
-        length > 63
-    })
+        let mapped = Uts46MapperBorrowed::new();
+        if decoded.is_ascii() || !mapped.map_normalize(decoded.chars()).eq(decoded.chars()) {
+            return false;
+        }
+    }
+    if label.is_ascii() {
+        return label.len() > 63;
+    }
+    punycode::encode_str(label).is_some_and(|encoded| encoded.len() + 4 > 63)
 }

@@ -2,8 +2,8 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/NoRFCWarningsValidationTest.php
 
-use email_validator::validation::{EmailValidation, NoRfcWarningsValidation};
-use email_validator::{EmailLexer, Reason};
+use php2rs_egulias_email_validator::validation::{EmailValidation, NoRfcWarningsValidation};
+use php2rs_egulias_email_validator::{EmailLexer, Reason};
 
 use crate::common::{bytes, provider};
 

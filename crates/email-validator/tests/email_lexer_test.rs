@@ -2,9 +2,9 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/EmailLexerTest.php
 
-use doctrine_lexer::AbstractLexer;
-use email_validator::EmailLexer;
-use email_validator::email_lexer::types;
+use php2rs_doctrine_lexer::AbstractLexer;
+use php2rs_egulias_email_validator::EmailLexer;
+use php2rs_egulias_email_validator::email_lexer::types;
 
 use crate::common::{bytes, provider};
 

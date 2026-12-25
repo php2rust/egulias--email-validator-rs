@@ -2,8 +2,8 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/RFCValidationTest.php
 
-use email_validator::EmailLexer;
-use email_validator::validation::{EmailValidation, RfcValidation};
+use php2rs_egulias_email_validator::EmailLexer;
+use php2rs_egulias_email_validator::validation::{EmailValidation, RfcValidation};
 
 use crate::common::{bytes, encode_error, encode_warnings, provider};
 

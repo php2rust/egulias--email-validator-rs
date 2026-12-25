@@ -2,7 +2,7 @@
 //!
 //! Upstream: egulias/email-validator src/Result/Reason/Reason.php src/Result/Reason/DetailedReason.php src/Result/Reason/AtextAfterCFWS.php src/Result/Reason/CRLFAtTheEnd.php src/Result/Reason/CRLFX2.php src/Result/Reason/CRNoLF.php src/Result/Reason/CharNotAllowed.php src/Result/Reason/CommaInDomain.php src/Result/Reason/CommentsInIDRight.php src/Result/Reason/ConsecutiveAt.php src/Result/Reason/ConsecutiveDot.php src/Result/Reason/DomainAcceptsNoMail.php src/Result/Reason/DomainHyphened.php src/Result/Reason/DomainTooLong.php src/Result/Reason/DotAtEnd.php src/Result/Reason/DotAtStart.php src/Result/Reason/EmptyReason.php src/Result/Reason/ExceptionFound.php src/Result/Reason/ExpectingATEXT.php src/Result/Reason/ExpectingCTEXT.php src/Result/Reason/ExpectingDTEXT.php src/Result/Reason/ExpectingDomainLiteralClose.php src/Result/Reason/LabelTooLong.php src/Result/Reason/LocalOrReservedDomain.php src/Result/Reason/NoDNSRecord.php src/Result/Reason/NoDomainPart.php src/Result/Reason/NoLocalPart.php src/Result/Reason/RFCWarnings.php src/Result/Reason/SpoofEmail.php src/Result/Reason/UnOpenedComment.php src/Result/Reason/UnableToGetDNSRecord.php src/Result/Reason/UnclosedComment.php src/Result/Reason/UnclosedQuotedString.php src/Result/Reason/UnusualElements.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 /// `Reason`: a variant per class. The `DetailedReason` subclasses
 /// (`DomainHyphened`, `ExpectingATEXT`) keep their details.

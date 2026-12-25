@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 /// `LocalTooLong::LOCAL_PART_LENGTH`.
 pub const LOCAL_PART_LENGTH: usize = 64;
