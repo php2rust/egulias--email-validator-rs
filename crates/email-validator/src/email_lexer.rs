@@ -7,14 +7,14 @@
 use std::cell::Cell;
 use std::sync::OnceLock;
 
-use doctrine_lexer::{AbstractLexer, LexerState, PcreError};
-use php_pcre::Pcre;
-use php_value::PhpString;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_lexer::{AbstractLexer, LexerState, PcreError};
 
 use crate::php;
 
 /// A token: its value (the input's bytes), type and byte offset.
-pub type Token = doctrine_lexer::Token<i64, PhpString>;
+pub type Token = php2rs_doctrine_lexer::Token<i64, PhpString>;
 
 // ASCII values
 #[expect(missing_docs, reason = "upstream's ASCII names")]
@@ -207,7 +207,7 @@ impl EmailLexer {
     /// # Errors
     ///
     /// None for this lexer's patterns, which `php_pcre` translates (see
-    /// `doctrine_lexer::AbstractLexer::set_input`).
+    /// `php2rs_doctrine_lexer::AbstractLexer::set_input`).
     pub fn set_input(&mut self, input: impl Into<PhpString>) -> Result<(), PcreError> {
         AbstractLexer::set_input(self, input)
     }

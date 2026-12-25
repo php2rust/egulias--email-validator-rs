@@ -3,7 +3,7 @@
 //!
 //! Upstream: egulias/email-validator src/Parser/DomainPart.php src/Parser/IDRightPart.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::email_lexer::{EmailLexer, Token, types};
 use crate::parser::comment::{Comment, CommentStrategy};

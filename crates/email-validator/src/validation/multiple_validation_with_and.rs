@@ -99,7 +99,7 @@ impl EmailValidation for MultipleValidationWithAnd<'_> {
             let Some(validation) = self.validations.get_mut(index) else {
                 break;
             };
-            doctrine_lexer::AbstractLexer::reset(lexer);
+            php2rs_doctrine_lexer::AbstractLexer::reset(lexer);
             let validation_result = validation.is_valid(email, lexer);
             result = result && validation_result;
             self.warnings = self.warnings.spread(&validation.get_warnings());

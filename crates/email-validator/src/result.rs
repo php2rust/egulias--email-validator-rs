@@ -4,7 +4,7 @@
 
 pub mod reason;
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 pub use reason::Reason;
 
 /// `Result`: `ValidEmail` or an `InvalidEmail`.

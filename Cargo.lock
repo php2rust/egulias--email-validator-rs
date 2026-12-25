@@ -186,17 +186,7 @@ dependencies = [
 name = "egulias-email-validator"
 version = "0.1.0"
 dependencies = [
- "critical-section",
- "encoding_rs",
- "hickory-resolver",
- "icu_properties",
- "idna",
- "php2rust-doctrine-lexer",
- "php2rust-regex",
- "php2rust-value",
- "rstest",
- "serde_json",
- "tokio",
+ "php2rs-egulias-email-validator",
 ]
 
 [[package]]
@@ -439,6 +429,9 @@ dependencies = [
  "icu_properties",
  "icu_provider",
  "smallvec",
+ "utf16_iter",
+ "utf8_iter",
+ "write16",
  "zerovec",
 ]
 
@@ -757,29 +750,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
-name = "php2rust-doctrine-lexer"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#b21ea32ac1d0ca5d921f53b8fd38a0596f4af1de"
-dependencies = [
- "php2rust-regex",
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-regex"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4ed4b88639350dcd55c8473d329a617b38f2737e"
 dependencies = [
  "fancy-regex",
+ "getrandom 0.4.4",
+ "jiff",
 ]
 
 [[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+name = "php2rs-doctrine-lexer"
+version = "0.1.0+3.0.3"
+source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#e44fa2fa548ae0c137d37d954e7dfcaaec6803a7"
 dependencies = [
- "getrandom 0.4.4",
- "jiff",
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-egulias-email-validator"
+version = "0.1.0+4.0.5"
+dependencies = [
+ "critical-section",
+ "encoding_rs",
+ "hickory-resolver",
+ "icu_normalizer",
+ "icu_properties",
+ "idna",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-lexer",
+ "rstest",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1247,6 +1249,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "utf16_iter"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c7de35d9d8757dbc1f5125dc8b51438c68b4430546a735c3a9b91aaaaf9a18a"
+dependencies = [
+ "utf_types",
+]
+
+[[package]]
 name = "utf8_iter"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1469,6 +1480,12 @@ name = "windows_x86_64_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+
+[[package]]
+name = "write16"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"
 
 [[package]]
 name = "writeable"

@@ -2,8 +2,8 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/EmailValidatorTest.php
 
-use email_validator::validation::{Mode, MultipleValidationWithAnd};
-use email_validator::{EmailValidator, InvalidEmail, Warnings};
+use php2rs_egulias_email_validator::validation::{Mode, MultipleValidationWithAnd};
+use php2rs_egulias_email_validator::{EmailValidator, InvalidEmail, Warnings};
 
 use crate::validation::mock::{Calls, MockValidation, dummy_reason};
 

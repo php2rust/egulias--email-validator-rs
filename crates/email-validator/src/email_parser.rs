@@ -4,7 +4,7 @@
 
 use std::mem;
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::email_lexer::EmailLexer;
 use crate::parser::domain_part::DomainPart;

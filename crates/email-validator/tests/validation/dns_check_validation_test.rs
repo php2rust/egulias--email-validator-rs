@@ -5,10 +5,10 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/DNSCheckValidationTest.php
 
-use email_validator::validation::{
+use php2rs_egulias_email_validator::validation::{
     DnsCheckValidation, DnsGetRecord, DnsRecord, DnsRecords, EmailValidation,
 };
-use email_validator::{EmailLexer, InvalidEmail, Reason};
+use php2rs_egulias_email_validator::{EmailLexer, InvalidEmail, Reason};
 
 use crate::common::{bytes, encode_error, provider};
 

@@ -1,8 +1,8 @@
-# egulias-email-validator
+# php2rs-egulias-email-validator
 
 A Rust port of [egulias/email-validator](https://github.com/egulias/EmailValidator)
-4.0.5 (`parity/packages.tsv`). Library name: `email_validator`. It uses
-the php2rust port of doctrine/lexer (`php2rust-doctrine-lexer`).
+4.0.5 (`parity/packages.tsv`). Library name: `php2rs_egulias_email_validator`. It uses
+the php2rust port of doctrine/lexer (`php2rs-doctrine-lexer`).
 
 ## Contract
 
@@ -34,6 +34,9 @@ The `DNSCheckValidationTest` tests that resolve real domains
 `testDomainAcceptsNoMailError`) need the `dns` feature and a network, so
 they are `#[ignore]`d: run them with
 `cargo test --features dns -- --ignored`.
+
+The known differences from PHP are in
+[docs/differences.md](https://github.com/php2rust/egulias--email-validator-rs/blob/main/docs/differences.md).
 
 Not applicable: the tests upstream marks skipped or incomplete, and
 `IsEmailFunctionTests` (PHPUnit does not collect it, and its data file is

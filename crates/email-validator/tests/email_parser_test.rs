@@ -2,8 +2,8 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/EmailParserTest.php
 
-use email_validator::EmailLexer;
-use email_validator::email_parser::EmailParser;
+use php2rs_egulias_email_validator::EmailLexer;
+use php2rs_egulias_email_validator::email_parser::EmailParser;
 
 use crate::common::{bytes, provider};
 

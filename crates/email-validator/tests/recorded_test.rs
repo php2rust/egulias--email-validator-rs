@@ -6,10 +6,11 @@
 //!
 //! Upstream: none
 
-use doctrine_lexer::AbstractLexer;
-use email_validator::EmailLexer;
-use email_validator::email_parser::EmailParser;
-use email_validator::validation::{
+use php2rs_doctrine_lexer::AbstractLexer;
+use php2rs_egulias_email_validator::EmailLexer;
+use php2rs_egulias_email_validator::email_parser::EmailParser;
+use php2rs_egulias_email_validator::php::idn_label_too_long;
+use php2rs_egulias_email_validator::validation::{
     EmailValidation, MessageIdValidation, NoRfcWarningsValidation, RfcValidation,
     SpoofCheckValidation,
 };
@@ -116,4 +117,21 @@ fn reset_lexer_answers_like_a_new_one() {
     AbstractLexer::reset(&mut lexer);
     let mut validation = RfcValidation::new();
     assert!(validation.is_valid(b"example@example.com", &mut lexer));
+}
+
+/// `idn_to_ascii()`'s `IDNA_ERROR_LABEL_TOO_LONG` for generated labels
+/// (`scripts/record.sh idn_labels`), many of them with other errors.
+#[test]
+fn long_idn_labels_match_php() {
+    let data: Value = serde_json::from_str(include_str!("data/idn_labels.json")).unwrap();
+    let labels = data["labels"].as_array().unwrap();
+    assert!(labels.len() >= 1500);
+    let differ: Vec<&Value> = labels
+        .iter()
+        .filter(|row| {
+            let label = row[0].as_str().unwrap();
+            row[1] != idn_label_too_long(label.as_bytes())
+        })
+        .collect();
+    assert!(differ.is_empty(), "{} differ: {differ:?}", differ.len());
 }

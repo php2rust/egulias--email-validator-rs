@@ -6,8 +6,8 @@
 
 use std::cell::Cell;
 
-use email_validator::validation::EmailValidation;
-use email_validator::{EmailLexer, InvalidEmail, Reason, Warnings};
+use php2rs_egulias_email_validator::validation::EmailValidation;
+use php2rs_egulias_email_validator::{EmailLexer, InvalidEmail, Reason, Warnings};
 
 /// `new DummyReason()`.
 pub fn dummy_reason() -> Reason {

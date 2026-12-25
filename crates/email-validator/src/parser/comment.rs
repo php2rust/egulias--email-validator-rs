@@ -2,7 +2,7 @@
 //!
 //! Upstream: egulias/email-validator src/Parser/Comment.php src/Parser/CommentStrategy/CommentStrategy.php src/Parser/CommentStrategy/LocalComment.php src/Parser/CommentStrategy/DomainComment.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::email_lexer::{EmailLexer, types};
 use crate::php::Warnings;
