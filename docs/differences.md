@@ -9,7 +9,7 @@ Review: tests and source compared with the PHP source on 2026-12-26
 (`parity/ported-test-audit.tsv`). 963 recorded addresses give the same results as PHP 8.4
 (`tests/recorded_test.rs`). 12,000 more generated addresses gave the same results as PHP 8.3
 in the review; they are not in the repository.
-Not yet approved by the owner.
+Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
