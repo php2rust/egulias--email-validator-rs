@@ -14,10 +14,10 @@ use crate::php::Warnings;
 use crate::result::{EmailResult, Reason};
 use crate::warning::Warning;
 
-/// `EmailParser::EMAIL_MAX_LENGTH`.
+/// `EmailParser::EMAIL_MAX_LENGTH`: in bytes; a longer address gets a warning.
 pub const EMAIL_MAX_LENGTH: usize = 254;
 
-/// `EmailParser`.
+/// `EmailParser`: splits an address into its local part and its domain part.
 #[derive(Debug)]
 pub struct EmailParser<'a> {
     lexer: &'a mut EmailLexer,

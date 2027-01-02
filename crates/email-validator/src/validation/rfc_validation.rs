@@ -8,7 +8,8 @@ use crate::php::Warnings;
 use crate::result::{EmailResult, InvalidEmail, Reason};
 use crate::validation::EmailValidation;
 
-/// `RFCValidation`.
+/// `RFCValidation`: the syntax of the RFCs. Unusual but legal addresses are
+/// valid.
 #[derive(Debug, Default, Clone)]
 pub struct RfcValidation {
     warnings: Warnings,

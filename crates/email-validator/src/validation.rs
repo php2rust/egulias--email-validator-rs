@@ -24,7 +24,7 @@ use crate::email_lexer::EmailLexer;
 use crate::php::Warnings;
 use crate::result::InvalidEmail;
 
-/// `EmailValidation`.
+/// `EmailValidation`: one way to check an address.
 pub trait EmailValidation {
     /// `isValid($email, $emailLexer)`.
     fn is_valid(&mut self, email: &[u8], lexer: &mut EmailLexer) -> bool;

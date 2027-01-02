@@ -9,7 +9,8 @@ use crate::result::InvalidEmail;
 use crate::spoof;
 use crate::validation::EmailValidation;
 
-/// `SpoofCheckValidation`.
+/// `SpoofCheckValidation`: refuses an address that mixes scripts, such as Latin
+/// and Cyrillic letters that look alike.
 #[derive(Debug, Default, Clone)]
 pub struct SpoofCheckValidation {
     error: Option<InvalidEmail>,
