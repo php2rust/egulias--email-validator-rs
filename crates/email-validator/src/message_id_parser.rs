@@ -17,7 +17,8 @@ use crate::result::{EmailResult, Reason};
 /// `MessageIDParser::EMAILID_MAX_LENGTH`.
 pub const EMAILID_MAX_LENGTH: usize = 254;
 
-/// `MessageIDParser`.
+/// `MessageIDParser`: splits a Message-ID into its left part and its right
+/// part.
 #[derive(Debug)]
 pub struct MessageIdParser<'a> {
     lexer: &'a mut EmailLexer,

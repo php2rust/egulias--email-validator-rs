@@ -1,5 +1,23 @@
-//! Port of egulias/email-validator 4.0.5: validates email addresses and
-//! Message-IDs against RFC 5321, RFC 5322 and RFC 6530.
+//! An unofficial Rust port of
+//! [egulias/email-validator](https://github.com/egulias/EmailValidator) 4.0.5:
+//! validates email addresses and Message-IDs (RFC 5321, 5322 and 6530), with
+//! optional DNS and look-alike checks.
+//!
+//! ```
+//! use php2rs_egulias_email_validator::validation::RfcValidation;
+//! use php2rs_egulias_email_validator::{EmailValidator, Reason};
+//!
+//! let mut validator = EmailValidator::new();
+//! assert!(validator.is_valid(b"user@example.com", &mut RfcValidation::new()));
+//!
+//! assert!(!validator.is_valid(b"user@", &mut RfcValidation::new()));
+//! let error = validator.get_error().expect("an error");
+//! assert_eq!(error.reason(), Reason::NoDomainPart);
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/egulias--email-validator-rs/blob/main/docs/differences.md
 //!
 //! [`EmailValidator`] runs an [`validation::EmailValidation`] over an
 //! address: [`validation::RfcValidation`],

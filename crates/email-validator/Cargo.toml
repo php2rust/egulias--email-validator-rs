@@ -3,17 +3,22 @@ name = "php2rs-egulias-email-validator"
 # This crate's own version, then the version of egulias/email-validator it ports.
 version = "0.1.0+4.0.5"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of egulias/email-validator to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of egulias/email-validator: validates email addresses and Message-IDs (RFC 5321, 5322 and 6530), with optional DNS and look-alike checks. Part of https://php2rust.io. Source: https://github.com/php2rust/egulias--email-validator-rs. Original: https://github.com/egulias/EmailValidator"
 repository = "https://github.com/php2rust/egulias--email-validator-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "email", "validator"]
+categories = ["email", "parser-implementations"]
 include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs).
 autotests = false
+
+[package.metadata.docs.rs]
+all-features = true
 
 [[test]]
 name = "integration"

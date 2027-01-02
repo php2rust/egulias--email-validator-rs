@@ -7,7 +7,8 @@ use crate::php::Warnings;
 use crate::result::{InvalidEmail, Reason};
 use crate::validation::{EmailValidation, RfcValidation};
 
-/// `NoRFCWarningsValidation`.
+/// `NoRFCWarningsValidation`: the syntax of the RFCs, and a warning is an error
+/// too.
 #[derive(Debug, Default, Clone)]
 pub struct NoRfcWarningsValidation {
     parent: RfcValidation,

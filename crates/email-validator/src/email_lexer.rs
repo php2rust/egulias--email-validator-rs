@@ -18,6 +18,7 @@ pub type Token = php2rs_doctrine_lexer::Token<i64, PhpString>;
 
 // ASCII values
 #[expect(missing_docs, reason = "upstream's ASCII names")]
+/// The types of the tokens. Most are the character itself.
 pub mod types {
     pub const S_EMPTY: i64 = -1;
     pub const C_NUL: i64 = 0;

@@ -8,7 +8,8 @@ use crate::php::Warnings;
 use crate::result::{EmailResult, InvalidEmail, Reason};
 use crate::validation::EmailValidation;
 
-/// `MessageIDValidation`.
+/// `MessageIDValidation`: the syntax of a Message-ID, as in the header of an
+/// email.
 #[derive(Debug, Default, Clone)]
 pub struct MessageIdValidation {
     warnings: Warnings,

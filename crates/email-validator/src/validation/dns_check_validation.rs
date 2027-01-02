@@ -92,7 +92,8 @@ pub trait DnsGetRecord {
     fn get_records(&self, host: &str, type_: i64) -> DnsRecords;
 }
 
-/// `DNSCheckValidation`.
+/// `DNSCheckValidation`: the domain must have a DNS record that accepts mail
+/// (MX, or A and AAAA).
 pub struct DnsCheckValidation {
     warnings: Warnings,
     error: Option<InvalidEmail>,

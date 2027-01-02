@@ -8,7 +8,8 @@ use crate::php::Warnings;
 use crate::result::InvalidEmail;
 use crate::validation::EmailValidation;
 
-/// `EmailValidator`.
+/// `EmailValidator`: checks an address with a validation and keeps the warnings
+/// and the error.
 #[derive(Debug, Default)]
 pub struct EmailValidator {
     lexer: EmailLexer,
@@ -23,7 +24,8 @@ impl EmailValidator {
         Self::default()
     }
 
-    /// `isValid($email, $emailValidation)`.
+    /// `isValid($email, $emailValidation)`: `email` is bytes, as a PHP string.
+    /// The warnings and the error are those of the last call.
     pub fn is_valid(&mut self, email: &[u8], email_validation: &mut dyn EmailValidation) -> bool {
         let is_valid = email_validation.is_valid(email, &mut self.lexer);
         self.warnings = email_validation.get_warnings();
@@ -38,13 +40,13 @@ impl EmailValidator {
         !self.warnings.is_empty()
     }
 
-    /// `getWarnings()`.
+    /// `getWarnings()`: parts that are legal but unusual, such as a comment.
     #[must_use]
     pub const fn get_warnings(&self) -> &Warnings {
         &self.warnings
     }
 
-    /// `getError()`.
+    /// `getError()`: why the last address was not valid.
     #[must_use]
     pub const fn get_error(&self) -> Option<&InvalidEmail> {
         self.error.as_ref()

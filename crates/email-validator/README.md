@@ -6,9 +6,35 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-egulias-email-validator
 
-A Rust port of [egulias/email-validator](https://github.com/egulias/EmailValidator)
-4.0.5 (`parity/packages.tsv`). Library name: `php2rs_egulias_email_validator`. It uses
-the php2rust port of doctrine/lexer (`php2rs-doctrine-lexer`).
+An unofficial Rust port of
+[egulias/email-validator](https://github.com/egulias/EmailValidator) 4.0.5:
+validates email addresses and Message-IDs (RFC 5321, 5322 and 6530), with
+optional DNS and look-alike checks.
+
+[Documentation](https://docs.rs/php2rs-egulias-email-validator) ·
+[Source](https://github.com/php2rust/egulias--email-validator-rs/tree/main/crates/email-validator) ·
+[Original PHP package](https://github.com/egulias/EmailValidator)
+
+```toml
+[dependencies]
+php2rs-egulias-email-validator = "0.1.0"
+```
+
+```rust
+use php2rs_egulias_email_validator::validation::RfcValidation;
+use php2rs_egulias_email_validator::{EmailValidator, Reason};
+
+let mut validator = EmailValidator::new();
+assert!(validator.is_valid(b"user@example.com", &mut RfcValidation::new()));
+
+assert!(!validator.is_valid(b"user@", &mut RfcValidation::new()));
+let error = validator.get_error().expect("an error");
+assert_eq!(error.reason(), Reason::NoDomainPart);
+```
+
+Not affiliated with or endorsed by the EmailValidator project. MIT, as the
+original: see LICENSE and LICENSE-UPSTREAM for the licenses and copyright
+notices.
 
 ## Contract
 
