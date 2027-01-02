@@ -3,7 +3,7 @@
 //! Upstream: egulias/email-validator src/Parser/DoubleQuote.php
 
 use crate::email_lexer::{EmailLexer, types};
-use crate::parser::{current_type_in, escaped};
+use crate::parser::{current_type_in, escaped, is_unfolded_crlf};
 use crate::php::Warnings;
 use crate::result::{EmailResult, Reason};
 use crate::warning::Warning;
@@ -44,6 +44,10 @@ impl DoubleQuote {
         lexer.move_next();
 
         while !lexer.current.is_a(&[types::S_DQUOTE]) && !lexer.current.is_a(&[types::S_EMPTY]) {
+            if is_unfolded_crlf(lexer) {
+                return EmailResult::invalid(Reason::CrlfX2, lexer.current.value.clone());
+            }
+
             if current_type_in(lexer, &special) && set_specials_warning {
                 self.warnings.add(Warning::CfwsWithFws);
                 set_specials_warning = false;

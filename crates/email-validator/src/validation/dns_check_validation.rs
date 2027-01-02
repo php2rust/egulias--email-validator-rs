@@ -170,6 +170,17 @@ impl DnsCheckValidation {
             return false;
         }
 
+        // A "Null MX" record only means that the domain accepts no mail when
+        // the domain has no other MX record
+        // (https://tools.ietf.org/html/rfc7505#section-3)
+        let is_mx = |record: &DnsRecord| record.get("type") == Some("MX");
+        if dns_records
+            .iter()
+            .any(|record| is_mx(record) && !is_null_mx_record(record))
+        {
+            dns_records.retain(|record| !is_mx(record) || !is_null_mx_record(record));
+        }
+
         // For each DNS record
         for dns_record in dns_records {
             if !self.validate_mx_record(dns_record) {
@@ -197,8 +208,7 @@ impl DnsCheckValidation {
 
         // "Null MX" record indicates the domain accepts no mail
         // (https://tools.ietf.org/html/rfc7505)
-        let target = dns_record.get("target").unwrap_or_default();
-        if target.is_empty() || target == "0" || target == "." {
+        if is_null_mx_record(&dns_record) {
             self.error = Some(InvalidEmail::new(Reason::DomainAcceptsNoMail, ""));
             return false;
         }
@@ -207,6 +217,12 @@ impl DnsCheckValidation {
 
         true
     }
+}
+
+/// `isNullMxRecord($dnsRecord)`.
+fn is_null_mx_record(dns_record: &DnsRecord) -> bool {
+    let target = dns_record.get("target").unwrap_or_default();
+    target.is_empty() || target == "0" || target == "."
 }
 
 #[cfg(feature = "dns")]

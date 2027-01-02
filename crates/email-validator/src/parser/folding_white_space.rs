@@ -38,8 +38,14 @@ impl FoldingWhiteSpace {
         &self.warnings
     }
 
-    /// `parse()`.
-    pub fn parse(&mut self, lexer: &EmailLexer) -> EmailResult {
+    /// `isFWSType($type)`, for the type of the current token.
+    #[must_use]
+    pub fn is_fws_type(lexer: &EmailLexer) -> bool {
+        current_type_in(lexer, &FWS_TYPES)
+    }
+
+    /// `parse($allowAtextAfterFWS)`.
+    pub fn parse(&mut self, lexer: &EmailLexer, allow_atext_after_fws: bool) -> EmailResult {
         if !Self::is_fws(lexer) {
             return EmailResult::Valid;
         }
@@ -55,7 +61,10 @@ impl FoldingWhiteSpace {
             return EmailResult::invalid(Reason::CrNoLf, lexer.current.value.clone());
         }
 
-        if lexer.is_next_token(types::GENERIC) && !previous.is_a(&[types::S_AT]) {
+        if lexer.is_next_token(types::GENERIC)
+            && !previous.is_a(&[types::S_AT])
+            && !allow_atext_after_fws
+        {
             return EmailResult::invalid(Reason::AtextAfterCfws, lexer.current.value.clone());
         }
 
@@ -89,11 +98,12 @@ impl FoldingWhiteSpace {
     }
 
     /// `isFWS()`.
-    fn is_fws(lexer: &EmailLexer) -> bool {
+    #[must_use]
+    pub fn is_fws(lexer: &EmailLexer) -> bool {
         if escaped(lexer) {
             return false;
         }
 
-        current_type_in(lexer, &FWS_TYPES)
+        Self::is_fws_type(lexer)
     }
 }

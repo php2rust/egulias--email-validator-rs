@@ -91,7 +91,7 @@ $providerMethods = [
     'Validation\\RFCValidationTest' => ['getValidEmails', 'getValidEmailsWithWarnings', 'getInvalidEmails', 'getInvalidEmailsWithErrors'],
     'Validation\\RFCValidationDomainPartTest' => ['getValidEmails', 'getInvalidEmails', 'getInvalidEmailsWithErrors', 'getValidEmailsWithWarnings', 'invalidUTF16Chars'],
     'Validation\\MessageIDValidationTest' => ['validMessageIDs', 'invalidMessageIDs'],
-    'Validation\\NoRFCWarningsValidationTest' => ['getValidEmailsWithoutWarnings'],
+    'Validation\\NoRFCWarningsValidationTest' => ['getEmailsWithWarnings', 'getValidEmailsWithoutWarnings'],
     'Validation\\Extra\\SpoofCheckValidationTest' => ['validUTF8EmailsProvider'],
     'Validation\\DNSCheckValidationTest' => ['validEmailsProvider', 'localOrReservedEmailsProvider'],
 ];
@@ -146,6 +146,21 @@ for ($i = 0; $i < 600; $i++) {
         $string = 'local' . $string . '@domain' . implode('', array_slice($parts, 0, 3)) . '.com';
     }
     $inputs[$string] = true;
+}
+// white space, comments and literals around the parts of an address
+$pieces = ['a', 'b', '.', '@', '(', ')', '(c)', '[', ']', '[127.0.0.1]', ' ', ' ', "\t", "\r\n ", "\r\n", "\n", "\r", '"', '\\'];
+for ($i = 0; $i < 500; $i++) {
+    $parts = [];
+    for ($j = 0, $length = mt_rand(1, 5); $j < $length; $j++) {
+        $parts[] = $pieces[mt_rand(0, count($pieces) - 1)];
+    }
+    $string = implode('', $parts);
+    $inputs[match ($i % 4) {
+        0 => "$string@example.com",
+        1 => "a{$string}b@example.com",
+        2 => "a@$string",
+        3 => "a@(c)$string.com",
+    }] = true;
 }
 foreach (['example@[IPv6:2001:db8::1]', 'example@[IPv6::1]', 'example@[IPv6:1:2:3:4:5:6:7:8:9]',
     'example@[1.2.3.4]', 'example@[IPv6:1::2:1.2.3.4]', 'example@[IPv6:::]', 'a@b', 'a@b.c',

@@ -20,13 +20,20 @@ fn testInvalidEmailIsInvalid() {
 
 #[test]
 fn testEmailWithWarningsIsInvalid() {
-    let mut validation = NoRfcWarningsValidation::new();
+    for row in provider("Validation/NoRFCWarningsValidationTest::getEmailsWithWarnings") {
+        let email = bytes(&row[0]);
+        let mut validation = NoRfcWarningsValidation::new();
 
-    assert!(!validation.is_valid(b"test()@example.com", &mut EmailLexer::new()));
-    assert_eq!(
-        Reason::RfcWarnings,
-        validation.get_error().unwrap().reason()
-    );
+        assert!(
+            !validation.is_valid(&email, &mut EmailLexer::new()),
+            "{email:?}"
+        );
+        assert_eq!(
+            Reason::RfcWarnings,
+            validation.get_error().unwrap().reason(),
+            "{email:?}"
+        );
+    }
 }
 
 #[test]

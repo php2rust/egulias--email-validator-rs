@@ -2,9 +2,12 @@
 //!
 //! Upstream: egulias/email-validator src/Parser/Comment.php src/Parser/CommentStrategy/CommentStrategy.php src/Parser/CommentStrategy/LocalComment.php src/Parser/CommentStrategy/DomainComment.php
 
+use std::mem;
+
 use php2rs_compatibility_tools::value::PhpString;
 
 use crate::email_lexer::{EmailLexer, types};
+use crate::parser::is_unfolded_crlf;
 use crate::php::Warnings;
 use crate::result::{EmailResult, Reason};
 use crate::warning::Warning;
@@ -14,8 +17,9 @@ use crate::warning::Warning;
 pub enum CommentStrategy {
     /// `LocalComment`, with its warnings.
     Local(Warnings),
-    /// `DomainComment`.
-    Domain,
+    /// `DomainComment`, with `hasNonCommentOutsideParenthesis`: whether the
+    /// loop saw a token outside the parentheses.
+    Domain(bool),
 }
 
 impl CommentStrategy {
@@ -25,12 +29,25 @@ impl CommentStrategy {
         Self::Local(Warnings::new())
     }
 
+    /// `new DomainComment()`.
+    #[must_use]
+    pub const fn domain() -> Self {
+        Self::Domain(false)
+    }
+
     /// `exitCondition($lexer, $openedParenthesis)`: `true` to go on.
     #[must_use]
-    pub fn exit_condition(&self, lexer: &EmailLexer, opened_parenthesis: i64) -> bool {
+    pub fn exit_condition(&mut self, lexer: &EmailLexer, opened_parenthesis: i64) -> bool {
         match self {
             Self::Local(_) => !lexer.is_next_token(types::S_AT),
-            Self::Domain => !(opened_parenthesis == 0 && lexer.is_next_token(types::S_DOT)),
+            Self::Domain(has_non_comment_outside_parenthesis) => {
+                if opened_parenthesis == 0 && !lexer.current.is_a(&[types::S_CLOSEPARENTHESIS]) {
+                    *has_non_comment_outside_parenthesis = true;
+                }
+
+                !(opened_parenthesis == 0
+                    && lexer.is_next_token_any(&[types::S_DOT, types::S_OPENBRACKET]))
+            }
         }
     }
 
@@ -48,11 +65,21 @@ impl CommentStrategy {
                 }
                 warnings.add(Warning::CfwsNearAt);
             }
-            Self::Domain => {
+            Self::Domain(state) => {
+                let has_non_comment_outside_parenthesis = mem::take(state);
+
                 // test for end of string
-                if !lexer.is_next_token(types::S_DOT) {
+                if !lexer.is_next_token_any(&[types::S_DOT, types::S_OPENBRACKET]) {
                     return EmailResult::invalid(
                         Reason::ExpectingAtext("DOT not found near CLOSEPARENTHESIS".into()),
+                        lexer.current.value.clone(),
+                    );
+                }
+
+                if lexer.is_next_token(types::S_OPENBRACKET) && has_non_comment_outside_parenthesis
+                {
+                    return EmailResult::invalid(
+                        Reason::ExpectingAtext("OPENBRACKET not after AT".into()),
                         lexer.current.value.clone(),
                     );
                 }
@@ -66,7 +93,7 @@ impl CommentStrategy {
     pub fn get_warnings(&self) -> Warnings {
         match self {
             Self::Local(warnings) => warnings.clone(),
-            Self::Domain => Warnings::new(),
+            Self::Domain(_) => Warnings::new(),
         }
     }
 }
@@ -118,6 +145,10 @@ impl Comment {
             .exit_condition(lexer, self.opened_parenthesis)
             && more_tokens
         {
+            if lexer.current.is_a(&[types::S_LF, types::S_CR]) || is_unfolded_crlf(lexer) {
+                return EmailResult::invalid(Reason::CrlfX2, lexer.current.value.clone());
+            }
+
             if lexer.is_next_token(types::S_OPENPARENTHESIS) {
                 self.opened_parenthesis += 1;
             }

@@ -7,7 +7,7 @@ use std::sync::OnceLock;
 use php2rs_compatibility_tools::regex::Pcre;
 
 use crate::email_lexer::{EmailLexer, types};
-use crate::parser::{current_type_in, parse_fws};
+use crate::parser::{current_type_in, is_unfolded_crlf, parse_fws};
 use crate::php::{self, Warnings};
 use crate::result::{EmailResult, Reason};
 use crate::warning::Warning;
@@ -60,6 +60,10 @@ impl DomainLiteral {
         loop {
             if lexer.current.is_a(&[types::C_NUL]) {
                 return EmailResult::invalid(Reason::ExpectingDtext, lexer.current.value.clone());
+            }
+
+            if is_unfolded_crlf(lexer) {
+                return EmailResult::invalid(Reason::CrlfX2, lexer.current.value.clone());
             }
 
             self.add_obsolete_warnings(lexer);

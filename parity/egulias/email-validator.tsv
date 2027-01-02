@@ -1,4 +1,4 @@
-# egulias/email-validator at 9bef884e12278a7b89b64adbfb9379c021d3c102: upstream test	method	status	rust test
+# egulias/email-validator at e5e9c9f956ab8539002cc7c5569f119cd7b599b5: upstream test	method	status	rust test
 tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerExtendsLib	ported	crates/email-validator/tests/email_lexer_test.rs::testLexerExtendsLib
 tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerForTab	ported	crates/email-validator/tests/email_lexer_test.rs::testLexerForTab
 tests/EmailValidator/EmailLexerTest.php	EmailLexerTest::testLexerForUTF8	ported	crates/email-validator/tests/email_lexer_test.rs::testLexerForUTF8
@@ -28,6 +28,7 @@ tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTes
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testLocalOrReservedDomainError	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testLocalOrReservedDomainError
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testMissingTypeKey	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testMissingTypeKey
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testNoDNSError	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testNoDNSError
+tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testNullMxRecordNextToOtherMxRecords	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testNullMxRecordNextToOtherMxRecords
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testUnableToGetDNSRecord	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testUnableToGetDNSRecord
 tests/EmailValidator/Validation/DNSCheckValidationTest.php	DNSCheckValidationTest::testValidDNS	ported	crates/email-validator/tests/validation/dns_check_validation_test.rs::testValidDNS
 tests/EmailValidator/Validation/Extra/SpoofCheckValidationTest.php	SpoofCheckValidationTest::testEmailWithSpoofsIsInvalid	ported	crates/email-validator/tests/validation/extra/spoof_check_validation_test.rs::testEmailWithSpoofsIsInvalid

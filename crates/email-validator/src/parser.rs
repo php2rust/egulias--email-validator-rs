@@ -73,9 +73,19 @@ pub(crate) fn has_at_token(lexer: &mut EmailLexer) -> bool {
 /// `PartParser::parseFWS()`.
 pub(crate) fn parse_fws(lexer: &EmailLexer, warnings: &mut Warnings) -> EmailResult {
     let mut folding_ws = folding_white_space::FoldingWhiteSpace::new();
-    let result_fws = folding_ws.parse(lexer);
-    *warnings = warnings.spread(folding_ws.get_warnings());
+    let result_fws = folding_ws.parse(lexer, false);
+    // the spread renumbers the warnings, so upstream makes it only for new ones
+    if result_fws.is_valid() && !folding_ws.get_warnings().is_empty() {
+        *warnings = warnings.spread(folding_ws.get_warnings());
+    }
     result_fws
+}
+
+/// Whether the current token is a CRLF with no space or tab after it, so
+/// that it does not fold the line (`Comment`, `DoubleQuote` and
+/// `DomainLiteral` have this condition).
+pub(crate) fn is_unfolded_crlf(lexer: &EmailLexer) -> bool {
+    lexer.current.is_a(&[types::CRLF]) && !lexer.is_next_token_any(&[types::S_SP, types::S_HTAB])
 }
 
 /// `PartParser::checkConsecutiveDots()`.

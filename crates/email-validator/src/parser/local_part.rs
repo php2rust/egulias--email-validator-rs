@@ -5,7 +5,7 @@
 
 use php2rs_compatibility_tools::value::PhpString;
 
-use crate::email_lexer::{EmailLexer, types};
+use crate::email_lexer::{EmailLexer, Token, types};
 use crate::parser::comment::{Comment, CommentStrategy};
 use crate::parser::current_type_in;
 use crate::parser::double_quote::DoubleQuote;
@@ -68,8 +68,10 @@ impl LocalPart {
         lexer.clear_recorded();
         lexer.start_recording();
 
+        let mut last_non_fws = lexer.get_previous().clone();
+
         while !lexer.current.is_a(&[types::S_AT]) && !lexer.current.is_a(&[types::S_EMPTY]) {
-            if Self::has_dot_at_start(lexer) {
+            if Self::has_dot_at_start(lexer, &last_non_fws) {
                 return EmailResult::invalid(Reason::DotAtStart, lexer.current.value.clone());
             }
 
@@ -93,7 +95,9 @@ impl LocalPart {
                 }
             }
 
-            if lexer.current.is_a(&[types::S_DOT]) && lexer.is_next_token(types::S_DOT) {
+            if lexer.current.is_a(&[types::S_DOT])
+                && (lexer.is_next_token(types::S_DOT) || last_non_fws.is_a(&[types::S_DOT]))
+            {
                 return EmailResult::invalid(Reason::ConsecutiveDot, lexer.current.value.clone());
             }
 
@@ -111,12 +115,16 @@ impl LocalPart {
                 return result_token;
             }
 
-            let result_fws = self.parse_local_fws(lexer);
+            let result_fws = self.parse_local_fws(lexer, &mut last_non_fws);
             if result_fws.is_invalid() {
                 return result_fws;
             }
 
             lexer.move_next();
+        }
+
+        if lexer.current.is_a(&[types::S_AT]) && last_non_fws.is_a(&[types::S_DOT]) {
+            return EmailResult::invalid(Reason::DotAtEnd, last_non_fws.value);
         }
 
         lexer.stop_recording();
@@ -146,19 +154,25 @@ impl LocalPart {
         EmailResult::Valid
     }
 
-    /// `parseLocalFWS()`.
-    fn parse_local_fws(&mut self, lexer: &EmailLexer) -> EmailResult {
+    /// `parseLocalFWS($lastNonFWS)`.
+    fn parse_local_fws(&mut self, lexer: &EmailLexer, last_non_fws: &mut Token) -> EmailResult {
+        if !FoldingWhiteSpace::is_fws(lexer) {
+            *last_non_fws = lexer.current.clone();
+            return EmailResult::Valid;
+        }
+
         let mut folding_ws = FoldingWhiteSpace::new();
-        let result_fws = folding_ws.parse(lexer);
-        if result_fws.is_valid() {
+        let allow_atext_after_fws = last_non_fws.is_a(&[types::S_EMPTY, types::S_DOT, types::S_AT]);
+        let result_fws = folding_ws.parse(lexer, allow_atext_after_fws);
+        if result_fws.is_valid() && !folding_ws.get_warnings().is_empty() {
             self.warnings = self.warnings.spread(folding_ws.get_warnings());
         }
         result_fws
     }
 
-    /// `hasDotAtStart()`.
-    fn has_dot_at_start(lexer: &EmailLexer) -> bool {
-        lexer.current.is_a(&[types::S_DOT]) && lexer.get_previous().is_a(&[types::S_EMPTY])
+    /// `hasDotAtStart($lastNonFWS)`.
+    fn has_dot_at_start(lexer: &EmailLexer, last_non_fws: &Token) -> bool {
+        lexer.current.is_a(&[types::S_DOT]) && last_non_fws.is_a(&[types::S_EMPTY])
     }
 
     /// `parseDoubleQuote()`.
