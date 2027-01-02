@@ -5,6 +5,7 @@
 //!
 //! Upstream: egulias/email-validator tests/EmailValidator/Validation/DNSCheckValidationTest.php
 
+use php2rs_egulias_email_validator::validation::dns_check_validation::DNS_AAAA;
 use php2rs_egulias_email_validator::validation::{
     DnsCheckValidation, DnsGetRecord, DnsRecord, DnsRecords, EmailValidation,
 };
@@ -71,6 +72,38 @@ fn testMissingTypeKey() {
     let expected_error = InvalidEmail::new(Reason::NoDnsRecord, "");
     validation.is_valid(b"example@invalid.example.com", &mut EmailLexer::new());
     assert_eq!(Some(expected_error), validation.get_error());
+}
+
+/// The wrapper of `testNullMxRecordNextToOtherMxRecords`: a mail server and
+/// a null MX record, and no AAAA record.
+struct NullMxNextToMx;
+
+impl DnsGetRecord for NullMxNextToMx {
+    fn get_records(&self, host: &str, type_: i64) -> DnsRecords {
+        if type_ == DNS_AAAA {
+            return DnsRecords::new(Vec::new(), false);
+        }
+
+        let record = |target: &str| {
+            DnsRecord(vec![
+                ("host".into(), host.into()),
+                ("class".into(), "IN".into()),
+                ("ttl".into(), "752".into()),
+                ("type".into(), "MX".into()),
+                ("pri".into(), "10".into()),
+                ("target".into(), target.into()),
+            ])
+        };
+        DnsRecords::new(vec![record("mail.example.net"), record("")], false)
+    }
+}
+
+#[test]
+fn testNullMxRecordNextToOtherMxRecords() {
+    let mut validation = DnsCheckValidation::new(Box::new(NullMxNextToMx));
+
+    assert!(validation.is_valid(b"example@example.net", &mut EmailLexer::new()));
+    assert_eq!(None, validation.get_error());
 }
 
 #[cfg(feature = "dns")]

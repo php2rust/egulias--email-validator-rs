@@ -1,7 +1,7 @@
 # Differences from PHP
 
 This is the complete list of the known differences between
-`php2rs-egulias-email-validator` and `egulias/email-validator` 4.0.5. Each one has its
+`php2rs-egulias-email-validator` and `egulias/email-validator` 4.0.7. Each one has its
 reason, and the test that fixes the behaviour of the port. "Types" in the last column
 means that the compiler enforces it.
 

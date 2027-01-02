@@ -368,6 +368,14 @@ impl AbstractLexer for EmailLexer {
     }
 
     fn get_type(&self, value: &mut PhpString) -> Option<i64> {
+        if let Some(type_) = Self::char_value(value.as_bytes()) {
+            return Some(type_);
+        }
+
+        if !value.is_empty() && value.as_bytes().iter().all(u8::is_ascii_alphanumeric) {
+            return Some(GENERIC);
+        }
+
         let converted;
         let encoded: &[u8] = if php::detects_as_utf8(value.as_bytes()) {
             value.as_bytes()

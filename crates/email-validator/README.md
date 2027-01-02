@@ -7,7 +7,7 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 # php2rs-egulias-email-validator
 
 An unofficial Rust port of
-[egulias/email-validator](https://github.com/egulias/EmailValidator) 4.0.5:
+[egulias/email-validator](https://github.com/egulias/EmailValidator) 4.0.7:
 validates email addresses and Message-IDs (RFC 5321, 5322 and 6530), with
 optional DNS and look-alike checks.
 

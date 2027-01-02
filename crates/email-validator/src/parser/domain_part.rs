@@ -161,7 +161,7 @@ impl DomainPart {
 
     /// `parseComments()`.
     fn parse_comments(&mut self, lexer: &mut EmailLexer) -> EmailResult {
-        let mut comment_parser = Comment::new(CommentStrategy::Domain);
+        let mut comment_parser = Comment::new(CommentStrategy::domain());
         let result = comment_parser.parse(lexer);
         self.warnings = self.warnings.spread(comment_parser.get_warnings());
 
@@ -172,7 +172,8 @@ impl DomainPart {
     fn do_parse_domain_part(&mut self, lexer: &mut EmailLexer) -> EmailResult {
         let mut tld_missing = true;
         let mut has_comments = false;
-        let mut domain = Vec::new();
+        let mut can_parse_domain_literal = true;
+        let mut domain = Vec::<u8>::new();
         loop {
             let prev = lexer.get_previous().clone();
 
@@ -181,7 +182,7 @@ impl DomainPart {
                 return not_allowed_chars;
             }
 
-            if lexer.current.is_a(&[types::S_OPENPARENTHESIS])
+            let is_comment_token = if lexer.current.is_a(&[types::S_OPENPARENTHESIS])
                 || lexer.current.is_a(&[types::S_CLOSEPARENTHESIS])
             {
                 has_comments = true;
@@ -191,7 +192,11 @@ impl DomainPart {
                 if comments_result.is_invalid() {
                     return comments_result;
                 }
-            }
+
+                lexer.current.is_a(&[types::S_CLOSEPARENTHESIS])
+            } else {
+                false
+            };
 
             let dots_result = check_consecutive_dots(lexer);
             if dots_result.is_invalid() {
@@ -199,6 +204,13 @@ impl DomainPart {
             }
 
             if lexer.current.is_a(&[types::S_OPENBRACKET]) {
+                if !can_parse_domain_literal {
+                    return EmailResult::invalid(
+                        Reason::ExpectingAtext("OPENBRACKET not after AT".into()),
+                        lexer.current.value.clone(),
+                    );
+                }
+
                 let literal_result = self.parse_domain_literal(lexer);
 
                 self.add_tld_warnings(tld_missing);
@@ -213,6 +225,16 @@ impl DomainPart {
                     );
                 }
                 return literal_result;
+            }
+
+            // upstream makes this check again after the white space, where the
+            // result is the same: the token did not change
+            if domain.len() + lexer.current.value.len() > DOMAIN_MAX_LENGTH {
+                return EmailResult::invalid(Reason::DomainTooLong, lexer.current.value.clone());
+            }
+
+            if !is_comment_token {
+                can_parse_domain_literal = false;
             }
 
             let label_check = self.check_label_length(lexer, false);
@@ -353,13 +375,19 @@ impl DomainPart {
             }
             self.label.clear();
         }
-        self.label.extend_from_slice(lexer.current.value.as_bytes());
+        if !lexer.current.is_a(&[types::S_DOT]) {
+            self.label.extend_from_slice(lexer.current.value.as_bytes());
+        }
 
         EmailResult::Valid
     }
 
     /// `isLabelTooLong($label)`.
     fn is_label_too_long(label: &[u8]) -> bool {
+        if label.len() > DOMAIN_MAX_LENGTH {
+            return true;
+        }
+
         if !label.is_ascii() {
             return php::idn_label_too_long(label);
         }

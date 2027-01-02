@@ -1,21 +1,21 @@
-# egulias/email-validator at 9bef884e12278a7b89b64adbfb9379c021d3c102: upstream file	classes	code lines	status	rust files
-src/EmailLexer.php	EmailLexer	228	ported	crates/email-validator/src/email_lexer.rs
+# egulias/email-validator at e5e9c9f956ab8539002cc7c5569f119cd7b599b5: upstream file	classes	code lines	status	rust files
+src/EmailLexer.php	EmailLexer	235	ported	crates/email-validator/src/email_lexer.rs
 src/EmailParser.php	EmailParser	65	ported	crates/email-validator/src/email_parser.rs
 src/EmailValidator.php	EmailValidator	32	ported	crates/email-validator/src/email_validator.rs
 src/MessageIDParser.php	MessageIDParser	65	ported	crates/email-validator/src/message_id_parser.rs
 src/Parser.php	Parser	47	ported	crates/email-validator/src/parser.rs
-src/Parser/Comment.php	Comment	72	ported	crates/email-validator/src/parser/comment.rs
+src/Parser/Comment.php	Comment	83	ported	crates/email-validator/src/parser/comment.rs
 src/Parser/CommentStrategy/CommentStrategy.php	CommentStrategy	10	ported	crates/email-validator/src/parser/comment.rs
-src/Parser/CommentStrategy/DomainComment.php	DomainComment	24	ported	crates/email-validator/src/parser/comment.rs
+src/Parser/CommentStrategy/DomainComment.php	DomainComment	39	ported	crates/email-validator/src/parser/comment.rs
 src/Parser/CommentStrategy/LocalComment.php	LocalComment	28	ported	crates/email-validator/src/parser/comment.rs
-src/Parser/DomainLiteral.php	DomainLiteral	152	ported	crates/email-validator/src/parser/domain_literal.rs
-src/Parser/DomainPart.php	DomainPart	259	ported	crates/email-validator/src/parser/domain_part.rs
-src/Parser/DoubleQuote.php	DoubleQuote	71	ported	crates/email-validator/src/parser/double_quote.rs
-src/Parser/FoldingWhiteSpace.php	FoldingWhiteSpace	68	ported	crates/email-validator/src/parser/folding_white_space.rs
+src/Parser/DomainLiteral.php	DomainLiteral	158	ported	crates/email-validator/src/parser/domain_literal.rs
+src/Parser/DomainPart.php	DomainPart	286	ported	crates/email-validator/src/parser/domain_part.rs
+src/Parser/DoubleQuote.php	DoubleQuote	77	ported	crates/email-validator/src/parser/double_quote.rs
+src/Parser/FoldingWhiteSpace.php	FoldingWhiteSpace	82	ported	crates/email-validator/src/parser/folding_white_space.rs
 src/Parser/IDLeftPart.php	IDLeftPart	11	ported	crates/email-validator/src/parser/local_part.rs
 src/Parser/IDRightPart.php	IDRightPart	24	ported	crates/email-validator/src/parser/domain_part.rs
-src/Parser/LocalPart.php	LocalPart	126	ported	crates/email-validator/src/parser/local_part.rs
-src/Parser/PartParser.php	PartParser	41	ported	crates/email-validator/src/parser.rs
+src/Parser/LocalPart.php	LocalPart	143	ported	crates/email-validator/src/parser/local_part.rs
+src/Parser/PartParser.php	PartParser	54	ported	crates/email-validator/src/parser.rs
 src/Result/InvalidEmail.php	InvalidEmail	32	ported	crates/email-validator/src/result.rs
 src/Result/MultipleErrors.php	MultipleErrors	36	ported	crates/email-validator/src/result.rs
 src/Result/Reason/AtextAfterCFWS.php	AtextAfterCFWS	12	ported	crates/email-validator/src/result/reason.rs
@@ -55,7 +55,7 @@ src/Result/Reason/UnusualElements.php	UnusualElements	17	ported	crates/email-val
 src/Result/Result.php	Result	8	ported	crates/email-validator/src/result.rs
 src/Result/SpoofEmail.php	SpoofEmail	10	ported	crates/email-validator/src/result.rs
 src/Result/ValidEmail.php	ValidEmail	20	ported	crates/email-validator/src/result.rs
-src/Validation/DNSCheckValidation.php	DNSCheckValidation	118	ported	crates/email-validator/src/validation/dns_check_validation.rs
+src/Validation/DNSCheckValidation.php	DNSCheckValidation	127	ported	crates/email-validator/src/validation/dns_check_validation.rs
 src/Validation/DNSGetRecordWrapper.php	DNSGetRecordWrapper	19	ported	crates/email-validator/src/validation/dns_get_record_wrapper.rs
 src/Validation/DNSRecords.php	DNSRecords	15	ported	crates/email-validator/src/validation/dns_check_validation.rs
 src/Validation/EmailValidation.php	EmailValidation	10	ported	crates/email-validator/src/validation.rs
